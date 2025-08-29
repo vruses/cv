@@ -3,26 +3,29 @@ import { Badge } from "@/components/ui/badge";
 import { Section } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
-type Skills = readonly string[];
+type Skills = {
+  tags: string[];
+  description: string | React.ReactNode;
+};
 
 interface SkillsListProps {
-  skills: Skills;
+  tags: Skills['tags'];
   className?: string;
 }
 
 /**
  * Renders a list of skills as badges
  */
-function SkillsList({ skills, className }: SkillsListProps) {
+function SkillsList({ tags, className }: SkillsListProps) {
   return (
     <ul
       className={cn("flex list-none flex-wrap gap-1 p-0", className)}
       aria-label="List of skills"
     >
-      {skills.map((skill) => (
-        <li key={skill}>
-          <Badge className="print:text-[10px]" aria-label={`Skill: ${skill}`}>
-            {skill}
+      {tags.map((tag) => (
+        <li key={tag}>
+          <Badge className="print:text-[10px]" aria-label={`Skill: ${tag}`}>
+            {tag}
           </Badge>
         </li>
       ))}
@@ -30,6 +33,20 @@ function SkillsList({ skills, className }: SkillsListProps) {
   );
 }
 
+interface SkillsItemProps {
+  description: Skills["description"];
+}
+
+/**
+ * Individual  skills description component
+ */
+function SkillsItem({ description }: SkillsItemProps) {
+  return (
+    <div className="mt-2 text-sm text-foreground/80 print:mt-1 print:text-sm text-pretty">
+      {description}
+    </div>
+  );
+}
 interface SkillsProps {
   skills: Skills;
   className?: string;
@@ -43,9 +60,10 @@ export function Skills({ skills, className }: SkillsProps) {
   return (
     <Section className={className}>
       <h2 className="text-xl font-bold" id="skills-section">
-        Skills
+        技能
       </h2>
-      <SkillsList skills={skills} aria-labelledby="skills-section" />
+      <SkillsList tags={skills.tags} aria-labelledby="skills-section" />
+      <SkillsItem description={skills.description} />
     </Section>
   );
 }

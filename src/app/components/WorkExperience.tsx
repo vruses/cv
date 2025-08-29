@@ -122,7 +122,7 @@ function WorkExperienceItem({
       </CardHeader>
 
       <CardContent>
-        <div className="mt-2 text-xs text-foreground/80 print:mt-1 print:text-[10px] text-pretty">
+        <div className="mt-2 text-sm text-foreground/80 print:mt-1 print:text-sm text-pretty">
           {description}
         </div>
         <div className="mt-2">
@@ -150,7 +150,7 @@ export function WorkExperience({
   return (
     <Section>
       <h2 className="text-xl font-bold" id="work-experience">
-        Work Experience
+        工作与项目经历
       </h2>
       <div
         className="space-y-4 print:space-y-0"

@@ -32,7 +32,7 @@ interface EducationItemProps {
  * Individual education card component
  */
 function EducationItem({ education }: EducationItemProps) {
-  const { school, start, end, degree } = education;
+  const { school, start, end, degree, description } = education;
 
   return (
     <Card>
@@ -54,6 +54,9 @@ function EducationItem({ education }: EducationItemProps) {
           .replace(/\s+/g, "-")}`}
       >
         {degree}
+        <div className="mt-2 text-xs text-foreground/80 print:mt-1 print:text-[10px] text-pretty">
+          {description}
+        </div>
       </CardContent>
     </Card>
   );
@@ -71,7 +74,7 @@ export function Education({ education }: EducationListProps) {
   return (
     <Section>
       <h2 className="text-xl font-bold" id="education-section">
-        Education
+        教育经历
       </h2>
       <div
         className="space-y-4"

@@ -1,6 +1,8 @@
 import type { StaticImageData } from "next/image";
 
-export type ResumeIcon = React.ComponentType<React.SVGProps<SVGSVGElement>> | StaticImageData;
+export type ResumeIcon =
+  | React.ComponentType<React.SVGProps<SVGSVGElement>>
+  | StaticImageData;
 
 export type IconType = "github" | "linkedin" | "x" | "globe" | "mail" | "phone";
 
@@ -27,6 +29,7 @@ export interface ResumeData {
     degree: string;
     start: string;
     end: string;
+    description: string | React.ReactNode;
   }>;
   work: Array<{
     company: string;
@@ -37,7 +40,10 @@ export interface ResumeData {
     end: string | null;
     description: string | React.ReactNode;
   }>;
-  skills: string[];
+  skills: {
+    tags: string[];
+    description: string | React.ReactNode;
+  };
   projects: Array<{
     title: string;
     techStack: string[];
@@ -145,7 +151,7 @@ export function resumeDataToGraphQL(data: ResumeData): GraphQLMe {
       end: job.end || "Present",
       description: reactToString(job.description),
     })),
-    skills: data.skills,
+    skills: data.skills.tags,
     projects: data.projects.map((project) => ({
       title: project.title,
       techStack: project.techStack,
